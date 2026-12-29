@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="CyberRisk: prototipo educativo para identificar y evaluar riesgos de ciberseguridad.">
+<title>CyberRisk | Evaluación de riesgos</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">C</span><span>Cyber<span class="accent">Risk</span><small>GESTIÓN DE RIESGOS</small></span></a>
+  <span class="status"><i></i> SISTEMA OPERATIVO</span>
+</header>
+<main class="container">
+  <section class="hero">
+    <div><p class="eyebrow">CENTRO DE CONTROL · CIBERSEGURIDAD</p><h1>Identifica. Evalúa.<br><span class="accent">Protege.</span></h1><p class="intro">Evalúa los riesgos de tus activos tecnológicos y prioriza las acciones de seguridad de tu organización.</p></div>
+    <div class="hero-art" aria-hidden="true"><div class="shield">⌑</div><span class="orbit o1"></span><span class="orbit o2"></span><span class="dot d1"></span><span class="dot d2"></span></div>
+  </section>
+  <section class="stats">
+    <article class="stat"><span>RIESGOS REGISTRADOS</span><strong id="total">0</strong><small>En esta sesión</small></article>
+    <article class="stat"><span>RIESGOS CRÍTICOS</span><strong id="critical">0</strong><small>Atención prioritaria</small></article>
+    <article class="stat"><span>RIESGOS ALTOS</span><strong id="high">0</strong><small>Requieren tratamiento</small></article>
+    <article class="stat"><span>RIESGO PROMEDIO</span><strong id="average">0</strong><small>Escala de 1 a 25</small></article>
+  </section>
+  <div class="section-heading"><div><p class="eyebrow">ANÁLISIS DE SEGURIDAD</p><h2>Registrar nuevo riesgo</h2></div><span class="step">01 / EVALUACIÓN</span></div>
+  <section class="panel">
+    <form id="riskForm">
+      <div class="form-grid">
+        <label>Nombre del activo<input id="asset" required maxlength="80" placeholder="Ej. Servidor de archivos"></label>
+        <label>Categoría del activo<select id="category"><option>Hardware</option><option>Software</option><option>Información</option><option>Red</option><option>Personal</option><option>Servicio</option></select></label>
+        <label class="wide">Amenaza identificada<input id="threat" required maxlength="120" placeholder="Ej. Ataque de ransomware"></label>
+        <label class="wide">Vulnerabilidad detectada<input id="vulnerability" required maxlength="120" placeholder="Ej. Falta de copias de seguridad"></label>
+        <label>Probabilidad <span class="hint">1 = muy baja · 5 = muy alta</span><select id="probability"><option value="1">1 — Muy baja</option><option value="2">2 — Baja</option><option value="3" selected>3 — Media</option><option value="4">4 — Alta</option><option value="5">5 — Muy alta</option></select></label>
+        <label>Impacto <span class="hint">1 = insignificante · 5 = crítico</span><select id="impact"><option value="1">1 — Insignificante</option><option value="2">2 — Menor</option><option value="3" selected>3 — Moderado</option><option value="4">4 — Mayor</option><option value="5">5 — Crítico</option></select></label>
+      </div>
+      <div class="preview"><div><span class="eyebrow">PUNTAJE ESTIMADO</span><strong id="previewScore">9 <small>/ 25</small></strong></div><span id="previewLevel" class="level medium">RIESGO MEDIO</span></div>
+      <button class="primary" type="submit">＋ &nbsp; Evaluar y registrar riesgo</button>
+    </form>
+  </section>
+  <section class="section-heading list-heading"><div><p class="eyebrow">SEGUIMIENTO</p><h2>Registro de riesgos</h2></div><button id="clear" class="ghost" type="button">Limpiar registros</button></section>
+  <section id="riskList" class="risk-list"><div class="empty"><span>⌕</span><strong>Aún no hay riesgos registrados</strong><p>Completa el formulario para comenzar tu evaluación.</p></div></section>
+  <footer><span>CYBERRISK · PROTOTIPO EDUCATIVO</span><span>Los datos se procesan en tu navegador.</span></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
