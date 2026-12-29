@@ -1,0 +1,12 @@
+const $=id=>document.getElementById(id);
+const form=$('riskForm');
+let risks=[];
+const levelOf=score=>score<=4?['Bajo','low']:score<=9?['Medio','medium']:score<=16?['Alto','high']:['Crítico','critical'];
+function updatePreview(){const score=Number($('probability').value)*Number($('impact').value);const [name,cls]=levelOf(score);$('previewScore').innerHTML=score+' <small>/ 25</small>';$('previewLevel').textContent='RIESGO '+name.toUpperCase();$('previewLevel').className='level '+cls;}
+$('probability').addEventListener('change',updatePreview);$('impact').addEventListener('change',updatePreview);
+function render(){const critical=risks.filter(r=>r.score>=17).length,high=risks.filter(r=>r.score>=10&&r.score<17).length;const avg=risks.length?Math.round(risks.reduce((a,r)=>a+r.score,0)/risks.length):0;$('total').textContent=risks.length;$('critical').textContent=critical;$('high').textContent=high;$('average').textContent=avg;$('riskList').innerHTML='';
+if(!risks.length){$('riskList').innerHTML='<div class="empty"><span>⌕</span><strong>Aún no hay riesgos registrados</strong><p>Completa el formulario para comenzar tu evaluación.</p></div>';return;}
+risks.forEach(r=>{const [name,cls]=levelOf(r.score);const card=document.createElement('article');card.className='risk-card';card.innerHTML='<div class="score">'+r.score+'</div><div class="risk-info"><strong></strong><p></p></div><div class="risk-meta"><span class="level '+cls+'">'+name.toUpperCase()+'</span><button class="delete" aria-label="Eliminar riesgo" title="Eliminar">×</button></div>';card.querySelector('.risk-info strong').textContent=r.asset+' · '+r.category;card.querySelector('.risk-info p').textContent=r.threat+' — '+r.vulnerability+' | Prob. '+r.probability+' × Impacto '+r.impact;card.querySelector('.delete').addEventListener('click',()=>{risks=risks.filter(x=>x.id!==r.id);render();});$('riskList').appendChild(card);});}
+form.addEventListener('submit',e=>{e.preventDefault();const probability=Number($('probability').value),impact=Number($('impact').value);risks.unshift({id:Date.now()+Math.random(),asset:$('asset').value.trim(),category:$('category').value,threat:$('threat').value.trim(),vulnerability:$('vulnerability').value.trim(),probability,impact,score:probability*impact});render();form.reset();updatePreview();$('asset').focus();});
+$('clear').addEventListener('click',()=>{if(risks.length&&confirm('¿Deseas eliminar todos los riesgos registrados?')){risks=[];render();}});
+updatePreview();render();
